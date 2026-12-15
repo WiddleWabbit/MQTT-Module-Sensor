@@ -1559,10 +1559,10 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "Filters everything above 4.8Khz\nAim to sample every 50us."
+	(text_box "Filters everything above 4.8Khz\nMax sample rate of every 50us."
 		(exclude_from_sim no)
 		(at 71.12 134.62 0)
-		(size 33.02 6.35)
+		(size 34.29 6.35)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width -0.0001)
