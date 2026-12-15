@@ -27,7 +27,7 @@ This board is an I2C slave. The motherboard is the master.
 
 `src/main.cpp` is the composition root. It constructs the adapters, owns the pin constants and the other product settings, and calls each module through its public interface. It does not sequence the steps inside a module. A module does not invent those settings.
 
-One pass reads the pins the sketch owns and calls each module. `loop()` does not block. The host holds MOD low for only a few milliseconds.
+One pass reads the pins main owns and calls each module. `loop()` does not block. The host holds MOD low for only a few milliseconds.
 
 Folders, by role:
 
@@ -44,7 +44,7 @@ A hardware port is a seam when it has two adapters: the AVR driver and a desktop
 
 A handler that runs in the TWI interrupt finishes inside `kClockStretchMaxMs`. The TWI driver attaches one protocol handler.
 
-Pins stay in `main.cpp`. The motherboard bus is schematic I2C1, this chip's TWI1: PE0 is SDA and PE1 is SCL. MiniCore names those `SDA1` and `SCL1`. `Wire1` takes no pin arguments. This slave stays on TWI1. The ADC bus is schematic I2C0, this chip's TWI0: PC4 is SDA and PC5 is SCL. `setup()` drives SNS so the host sees the board seated, drives each SensorSw pin low so that loop stays open until `SET_SENSOR` on, and leaves MOD as an input. The link module owns the unconfigured-address gate. The sketch passes the MOD level in.
+Pins stay in `main.cpp`. The motherboard bus is schematic I2C1, this chip's TWI1: PE0 is SDA and PE1 is SCL. MiniCore names those `SDA1` and `SCL1`. `Wire1` takes no pin arguments. This slave stays on TWI1. The ADC bus is schematic I2C0, this chip's TWI0: PC4 is SDA and PC5 is SCL. `setup()` drives SNS so the host sees the board seated, drives each SensorSw pin low so that loop stays open until `SET_SENSOR` on, and leaves MOD as an input. The link module owns the unconfigured-address gate. main passes the MOD level in.
 
 Sources in a library root are compiled when one of its headers is included. Sources in a subfolder are compiled only when `platformio.ini` names that library in `lib_deps`. An include path does not compile them.
 
@@ -69,8 +69,6 @@ The image is built with `pio run -e Upload_ISP`. That environment does not run t
 - Keep lines reasonably short. Match the indentation of the surrounding file.
 
 # Documentation
-Doc shape, filenames, and the guide/reference split are in `~/.grok/AGENTS.md`. This file does not list modules or pages. A new part adds its own guide and reference and links them from the index.
+Doc shape, filenames, and the guide/reference split are in `~/.grok/AGENTS.md`. This file does not list modules or pages.
 
-Pages already in `docs/` keep their names until a change is about documentation. New pages use the profile layout.
-
-This tree documents the daughter. The motherboard's master sequences stay in the motherboard tree. Name a `main.cpp` pin constant where the behaviour depends on it.
+In the docs, call `src/main.cpp` main. The guides describe this board. The motherboard's master sequences stay in the motherboard tree. A pin constant from `main.cpp` is named on the reference page where the behaviour depends on it.
